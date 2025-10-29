@@ -1,0 +1,161 @@
+Aula 03
+<h1><br>masuel</br></h1>
+Questão 01
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Aluno</title>
+</head>
+<body>
+  <h2>Cadastro de Aluno</h2>
+  <form id="formAluno">
+    <label>Nome completo:
+      <input type="text" id="nomeAluno" required>
+    </label><br><br>
+
+    <label>Idade:
+      <input type="number" id="idade" required>
+    </label><br><br>
+
+    <label>Altura (em metros):
+      <input type="number" step="0.01" id="altura" required>
+    </label><br><br>
+
+    <label>Está matriculado:
+      <input type="checkbox" id="matriculado">
+    </label><br><br>
+
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById("formAluno").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Captura os dados do formulário
+      let nomeAluno = document.getElementById("nomeAluno").value;
+      let idade = parseInt(document.getElementById("idade").value);
+      let altura = parseFloat(document.getElementById("altura").value);
+      let matriculado = document.getElementById("matriculado").checked;
+
+      // Exibe os dados
+      document.getElementById("resultado").innerHTML = `
+        <h3>Aluno Cadastrado:</h3>
+        <p><strong>Nome:</strong> ${nomeAluno}</p>
+        <p><strong>Idade:</strong> ${idade} anos</p>
+        <p><strong>Altura:</strong> ${altura.toFixed(2)} m</p>
+        <p><strong>Matriculado:</strong> ${matriculado ? "Sim" : "Não"}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
+Questão 02
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Produto</title>
+</head>
+<body>
+  <h2>Cadastro de Produto</h2>
+  <form id="formProduto">
+    <label>Nome do Produto:
+      <input type="text" id="nomeProduto" required>
+    </label><br><br>
+
+    <label>Quantidade em Estoque:
+      <input type="number" id="quantidadeEstoque" required>
+    </label><br><br>
+
+    <label>Preço Unitário (R$):
+      <input type="number" step="0.01" id="precoUnitario" required>
+    </label><br><br>
+
+    <label>Disponível para Venda:
+      <input type="checkbox" id="disponivelParaVenda">
+    </label><br><br>
+
+    <button type="submit">Registrar Produto</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById("formProduto").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Declaração das variáveis com os tipos adequados
+      let nomeProduto = document.getElementById("nomeProduto").value;
+      let quantidadeEstoque = parseInt(document.getElementById("quantidadeEstoque").value);
+      let precoUnitario = parseFloat(document.getElementById("precoUnitario").value);
+      let disponivelParaVenda = document.getElementById("disponivelParaVenda").checked;
+
+      // Exibição dos dados
+      document.getElementById("resultado").innerHTML = `
+        <h3>Produto Registrado:</h3>
+        <p><strong>Nome:</strong> ${nomeProduto}</p>
+        <p><strong>Quantidade em Estoque:</strong> ${quantidadeEstoque}</p>
+        <p><strong>Preço Unitário:</strong> R$ ${precoUnitario.toFixed(2)}</p>
+        <p><strong>Disponível para Venda:</strong> ${disponivelParaVenda ? "Sim" : "Não"}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
+Questão 03
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Evento</title>
+</head>
+<body>
+  <h2>Cadastro de Evento</h2>
+  <form id="formEvento">
+    <label>Nome do Evento:
+      <input type="text" id="nomeEvento" required>
+    </label><br><br>
+
+    <label>Número de Participantes Esperados:
+      <input type="number" id="numeroParticipantes" required>
+    </label><br><br>
+
+    <label>Preço do Ingresso (R$):
+      <input type="number" step="0.01" id="precoIngresso" required>
+    </label><br><br>
+
+    <label>Evento será presencial:
+      <input type="checkbox" id="eventoPresencial">
+    </label><br><br>
+
+    <button type="submit">Registrar Evento</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById("formEvento").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Captura os dados do formulário
+      let nomeEvento = document.getElementById("nomeEvento").value;
+      let numeroParticipantes = parseInt(document.getElementById("numeroParticipantes").value);
+      let precoIngresso = parseFloat(document.getElementById("precoIngresso").value);
+      let eventoPresencial = document.getElementById("eventoPresencial").checked;
+
+      // Exibe os dados
+      document.getElementById("resultado").innerHTML = `
+        <h3>Evento Registrado:</h3>
+        <p><strong>Nome:</strong> ${nomeEvento}</p>
+        <p><strong>Participantes Esperados:</strong> ${numeroParticipantes}</p>
+        <p><strong>Preço do Ingresso:</strong> R$ ${precoIngresso.toFixed(2)}</p>
+        <p><strong>Presencial:</strong> ${eventoPresencial ? "Sim" : "Não"}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
